@@ -1,6 +1,5 @@
 package cli.core;
 import java.time.Instant;
-import java.util.Map;
 
 public class Task {
     private int id;
@@ -9,19 +8,33 @@ public class Task {
     private Instant createdAt; 
     private Instant updatedAt;
 
-    private final Map<String, TaskStatus> statusMap = Map.of(
-        "to-do", TaskStatus.TO_DO,
-        "in-progress", TaskStatus.IN_PROGRESS,
-        "done", TaskStatus.DONE
-    );
-
-    public Task(int id, String description, String status) {
+    public Task(int id, String description, TaskStatus status) {
         this.id = id;
         this.description = description;
-        this.status = statusMap.get(status);
+        this.status = status;
         
         var now = Instant.now();
         this.createdAt = now;
         this.updatedAt = now;
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public String getDescription() {
+        return this.description;
+    }
+
+    public TaskStatus getStatus() {
+        return this.status;
+    }
+
+    public Instant getCreatedAt() {
+        return this.createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return this.updatedAt;
     }
 }
