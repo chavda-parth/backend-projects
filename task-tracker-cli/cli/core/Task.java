@@ -2,10 +2,11 @@ package cli.core;
 import java.time.Instant;
 
 public class Task {
-    private int id;
+    public final int id;
+    public final Instant createdAt;
+
     private String description;
     private TaskStatus status;
-    private Instant createdAt; 
     private Instant updatedAt;
 
     public Task(int id, String description, TaskStatus status) {
@@ -18,23 +19,15 @@ public class Task {
         this.updatedAt = now;
     }
 
-    public int getId() {
-        return this.id;
-    }
-
-    public String getDescription() {
+    public String description() {
         return this.description;
     }
 
-    public TaskStatus getStatus() {
+    public TaskStatus status() {
         return this.status;
     }
 
-    public Instant getCreatedAt() {
-        return this.createdAt;
-    }
-
-    public Instant getUpdatedAt() {
+    public Instant updatedAt() {
         return this.updatedAt;
     }
 }
