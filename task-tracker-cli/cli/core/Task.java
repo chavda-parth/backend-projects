@@ -1,5 +1,6 @@
 package cli.core;
 import java.time.Instant;
+import java.util.Objects;
 
 public class Task {
     public final int id;
@@ -10,9 +11,17 @@ public class Task {
     private Instant updatedAt;
 
     public Task(int id, String description, TaskStatus status) {
+        if (id < 0) {
+            throw new IllegalArgumentException("id must not be negative");
+        }
+
+        if (description.isEmpty()) {
+            throw new IllegalArgumentException("description must not be empty");
+        }
+
         this.id = id;
-        this.description = description;
-        this.status = status;
+        this.description = Objects.requireNonNull(description, "description must not be null");
+        this.status = Objects.requireNonNull(status, "status must not be null");
         
         var now = Instant.now();
         this.createdAt = now;
