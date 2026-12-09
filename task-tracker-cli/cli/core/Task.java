@@ -15,12 +15,17 @@ public class Task {
             throw new IllegalArgumentException("id must not be negative");
         }
 
+
+        if (description == null) {
+            throw new NullPointerException("description must not be null");
+        }
+        
         if (description.isEmpty()) {
             throw new IllegalArgumentException("description must not be empty");
         }
 
         this.id = id;
-        this.description = Objects.requireNonNull(description, "description must not be null");
+        this.description = description;
         this.status = Objects.requireNonNull(status, "status must not be null");
         
         var now = Instant.now();
